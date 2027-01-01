@@ -69,7 +69,7 @@ if ($("project")) {
     $("head").innerHTML = `<h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>
       <p style="margin:14px 0 0">${esc(p.where)}, ${esc(p.when)}</p>${p.award ? `<p class="award">${esc(p.award)}</p>` : ""}`;
     $("project").innerHTML = `
-      ${p.media.length ? `<div class="wrap media">${p.media.slice(0, 1).map(m => `<figure class="${m.wide ? "wide" : ""}"><div ${m.wide ? 'class="scroll" tabindex="0" role="region" aria-label="Diagram"' : ""}>${media(m, false)}</div><figcaption>${esc(m.caption)}</figcaption></figure>`).join("")}</div>` : ""}
+      ${p.media.length ? `<div class="wrap media">${p.media.slice(0, p.top || 1).map(m => `<figure class="${m.wide ? "wide" : ""}"><div ${m.wide ? 'class="scroll" tabindex="0" role="region" aria-label="Diagram"' : ""}>${media(m, false)}</div><figcaption>${esc(m.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="wrap detail"><div>
         ${part("The problem", `<p>${esc(p.problem)}</p>`)}
         ${part("What I did", list(p.role))}
@@ -78,7 +78,7 @@ if ($("project")) {
         ${part("Results", p.results.length ? list(p.results) : "")}
       </div><aside>${plate(p)}<p class="tags">${p.tags.map(esc).join(", ")}</p>
         ${p.links.length ? `<ul class="plinks">${p.links.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>` : ""}</aside></div>
-      ${p.media.length > 1 ? `<div class="wrap media more-media">${p.media.slice(1).map(m => `<figure>${media(m)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join("")}</div>` : ""}
+      ${p.media.length > (p.top || 1) ? `<div class="wrap media more-media ${p.media.some(m => m.size) ? "full" : ""}">${p.media.slice(p.top || 1).map(m => `<figure class="${m.wide ? "wide" : ""}" ${m.size ? `style="--r:${m.size[0] / m.size[1]}"` : ""}><div ${m.wide ? 'class="scroll" tabindex="0" role="region" aria-label="Diagram"' : ""}>${media(m)}</div><figcaption>${esc(m.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="wrap next"><a href="index.html#projects">All projects</a><a href="${url(n)}">Next project: ${esc(n.title)}</a></div>`;
     watch();
     scrollTo(0, 0);
